@@ -1,5 +1,7 @@
 #!/bin/bash
 
+rm -f target/linux/mediatek/patches-6.6/9996-ext-hnat.patch
+
 # ================= 1. 添加第三方插件源 =================
 
 
