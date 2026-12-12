@@ -4,7 +4,21 @@ rm -f target/linux/mediatek/patches-6.6/9996-ext-hnat.patch
 rm -f target/linux/mediatek/patches-6.6/9998-dsa.patch
 rm -f target/linux/mediatek/patches-6.6/99999-hnat-extdevice-fix-fdberr.patch
 
-
+# 补回 mtkhnat.ko 依赖的 ppd_dev 变量定义与导出
+cat << 'EOF' > target/linux/mediatek/patches-6.6/9998-fix-ppd-dev.patch
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -50,6 +50,9 @@
+ static int mtk_msg_level = -1;
+ module_param_named(msg_level, mtk_msg_level, int, 0);
+ MODULE_PARM_DESC(msg_level, "Message level (-1=defaults,0=errors,...,16=all)");
++
++struct net_device *ppd_dev;
++EXPORT_SYMBOL(ppd_dev);
+ 
+ static const struct mtk_reg_map mtk_reg_map = {
+ 	.tx_irq_mask		= 0x1a14,
+EOF
 
 # ================= 1. 添加第三方插件源 =================
 
