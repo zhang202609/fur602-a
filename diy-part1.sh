@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # ================= 1. 添加第三方插件源 =================
-sed -i '$a src-git passwall_packages https://github.com/xiaorouji/openwrt-passwall-packages.git;main' feeds.conf.default
-sed -i '$a src-git passwall https://github.com/xiaorouji/openwrt-passwall.git;main' feeds.conf.default
+echo "src-git passwall_packages https://github.com" >> feeds.conf.default
+echo "src-git passwall https://github.com" >> feeds.conf.default
 
 # ================= 2. 注入 FUR-602 114M 大分区设备树 (DTS) =================
 DTS_DIR="target/linux/mediatek/dts"
@@ -250,15 +250,8 @@ TARGET_DEVICES += honor_fur-602-114m
 EOF
 fi
 
-# ================= 4. 适配网络接口与状态指示灯 =================
+# ================= 4. 适配网络接口 =================
 NET_FILE="target/linux/mediatek/filogic/base-files/etc/board.d/02_network"
 if [ -f "$NET_FILE" ] && ! grep -q "honor,fur-602-114m" "$NET_FILE"; then
   sed -i 's/\*360,t7\*)/\*360,t7\*|\*honor,fur-602-114m\*)/g' "$NET_FILE"
-fi
-
-LED_FILE="target/linux/mediatek/filogic/base-files/etc/board.d/01_leds"
-if [ -f "$LED_FILE" ] && ! grep -q "honor,fur-602-114m" "$LED_FILE"; then
-  sed -i '/case "$board" in/a \	honor,fur-602-114m)
-		ucidef_set_led_netdev "wan" "WAN" "green:status" "wan" "link tx rx"
-		;;' "$LED_FILE"
 fi
