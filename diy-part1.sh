@@ -1,8 +1,7 @@
 #!/bin/bash
 
 # ================= 1. 添加第三方插件源 =================
-echo "src-git passwall_packages https://github.com" >> feeds.conf.default
-echo "src-git passwall https://github.com" >> feeds.conf.default
+
 
 # ================= 2. 注入 FUR-602 114M 大分区设备树 (DTS) =================
 DTS_DIR="target/linux/mediatek/dts"
