@@ -2,6 +2,8 @@
 
 rm -f target/linux/mediatek/patches-6.6/9996-ext-hnat.patch
 rm -f target/linux/mediatek/patches-6.6/9998-dsa.patch
+rm -f target/linux/mediatek/patches-6.6/99999-hnat-extdevice-fix-fdberr.patch
+
 
 
 # ================= 1. 添加第三方插件源 =================
